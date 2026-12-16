@@ -23,17 +23,21 @@ All tests passing:
 Class diagram: [docs/classes.png](docs/classes.png)
 
 ## 4. Questions
-<!-- TODO: rewrite these answers in your own words before submitting -->
 
 **Why is there no setter for species, energy and generation?**
-Species is `final`: a microbe cannot turn into another species. Energy must only change through the microbe's own behaviour (`eat()`, `live()`, `divide()`), so the 0–100 rule is always kept and nobody can just set it to 500. Generation is fixed at birth: it is 1 for a new microbe and only `divide()` sets the daughter's generation. A setter would let outside code break these rules.
+Species is final: a microbe cannot change into another species. Energy must change only through eat(), live() and divide(), so it always stays between 0 and 100. Generation is set when the microbe is born and only divide() gives the daughter a new generation. A setter would let other code break these rules.
 
-**Why does `tick()` save `before`, even though a daughter (energy ≤ 50) could not divide in its first tick anyway?**
-`add()` increases `count` during the loop. If the loop used `count` directly, the new daughters would also be visited in the same tick: they would call `live()` and lose energy before their first real tick. Saving `before` makes the rule clear and correct: only the microbes that were in the dish at the start of the tick live and divide; daughters start from the next tick.
+**Why does tick() save before?**
+add() makes count bigger while the loop is running. If the loop used count, the new daughters would also live() in the same tick and lose energy too early. Saving before means only the old microbes live and divide in this tick; daughters start from the next tick.
 
 **One bug I met and how I fixed it:**
-TODO: write your own bug here (for example: `averageEnergy()` returned a whole number because `sum / alive` was integer division; I fixed it with `(double) sum / alive`).
+I opened Main.java directly from inside the zip file. IntelliJ opened it in Safe mode and there was no Run button. I fixed it by extracting the zip and opening the extracted folder as a project.
 
 ## 5. AI use
 Tool: Claude (Anthropic).
-What for and which parts: TODO: describe honestly what the AI did (for example, explaining Java concepts, writing or checking which classes/methods).
+I used Claude to help me write the code for all four classes (Microbe, PetriDish, Main, PetriTests), the class diagram and the README. I ran the program and the tests in IntelliJ, fixed the project setup, made the screenshots and uploaded everything to GitHub step by step. I am now going through the code line by line so I can explain and change it myself at the defense. My prompts are saved and I can show them.
+
+
+
+
+
